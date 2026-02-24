@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>App de Finanças Pessoais</title>
+</head>
+<body>
+    <h1>Controle de Finanças</h1>
+
+    <input type="text" id="descricao" placeholder="Descrição">
+    <input type="number" id="valor" placeholder="Valor">
+    <button onclick="adicionar()">Adicionar</button>
+
+    <h2>Lista de Movimentações:</h2>
+    <ul id="lista"></ul>
+
+    <h3 id="saldo">Saldo: R$ 0</h3>
+
+    <script>
+        let saldo = 0;
+
+        function adicionar() {
+            let descricao = document.getElementById("descricao").value;
+            let valor = parseFloat(document.getElementById("valor").value);
+
+            if (!descricao || isNaN(valor)) {
+                alert("Preencha todos os campos!");
+                return;
+            }
+
+            saldo += valor;
+
+            let item = document.createElement("li");
+            item.textContent = descricao + " - R$ " + valor;
+            document.getElementById("lista").appendChild(item);
+
+            document.getElementById("saldo").textContent = "Saldo: R$ " + saldo;
+
+            document.getElementById("descricao").value = "";
+            document.getElementById("valor").value = "";
+        }
+    </script>
+</body>
+</html>
